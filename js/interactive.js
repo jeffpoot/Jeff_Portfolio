@@ -13,5 +13,17 @@
   if(readout){const desc={'C#':'Application development','Java':'Object-oriented programming','Python':'Scripting and programming','JavaScript':'Interactive web experiences','HTML':'Web page structure','CSS':'Styling and visual effects','Blender':'3D modeling','Piskel':'Pixel-art and sprites','Godot':'Game development','Unity':'Game development tools','Canva':'Visual design','VS Code':'Code editing','GitHub':'Version control and collaboration','MySQL':'Relational databases'};const tiles=[...document.querySelectorAll('.skill-tile')];let selected=null;const show=t=>{const icon=readout.querySelector('.scanner-icon i');if(icon){icon.className=t?t.querySelector('i').className:'fa-solid fa-crosshairs';icon.style.color=t?t.style.getPropertyValue('--skill-color'):'#ffe67a';readout.classList.remove('inspecting');void readout.offsetWidth;readout.classList.add('inspecting');}readout.querySelector('strong').textContent=t?t.dataset.skill:'Select a skill';readout.querySelector('small').textContent=t?desc[t.dataset.skill]:'Discover the languages and tools I use.';};tiles.forEach(t=>{t.onpointerenter=()=>show(t);t.onpointerleave=()=>show(selected);t.onfocus=()=>show(t);t.onblur=()=>show(selected);t.onclick=()=>{selected=selected===t?null:t;tiles.forEach(x=>x.setAttribute('aria-pressed',String(x===selected)));show(selected);};});}
   const grid=document.querySelector('.quiz-grid,.laboratory-grid,.exam-grid'); if(!grid)return;
   grid.classList.add('work-grid');const cards=[...grid.querySelectorAll('article')];const summary=document.createElement('p');summary.className='work-summary';summary.textContent=`${cards.length} ${cards.length===1?'entry':'entries'} · Select a card to explore`;grid.before(summary);
-  cards.forEach((card,i)=>{card.style.setProperty("--order",i); const img=card.querySelector('img');const empty=!img.getAttribute('src'); img.removeAttribute('onclick'); const btn=document.createElement('button');btn.className='card-action';btn.type='button';btn.textContent=empty?'Preview not uploaded':'View work ↗';btn.disabled=empty;card.append(btn);if(empty){card.dataset.empty='';img.src='../img/no-image-placeholder.jpg';}else{card.addEventListener('click',()=>{btn.focus({preventScroll:true});openImage(img);});} });
+  cards.forEach((card,i)=>{
+    card.style.setProperty('--order',i);
+    const img=card.querySelector('img');
+    const hasImg=!!(img && img.getAttribute('src'));
+    const hasGallery=!!card.dataset.gallery;
+    const empty=!hasImg && !hasGallery;
+    if(img) img.removeAttribute('onclick');
+    const btn=document.createElement('button');btn.className='card-action';btn.type='button';btn.textContent=empty?'Preview not uploaded':(card.dataset.actionText||'View work ↗');btn.disabled=empty;card.append(btn);
+    if(empty){card.dataset.empty='';if(img) img.src='../img/no-image-placeholder.jpg';return;}
+    const launch=(event)=>{if(event?.target?.closest('a.card-link')) return; btn.focus({preventScroll:true}); if(hasGallery){openGalleryFromCard(card);} else if(img){openImage(img);} };
+    card.addEventListener('click',launch);
+    btn.addEventListener('click',event=>{event.stopPropagation();launch(event);});
+  });
 })();

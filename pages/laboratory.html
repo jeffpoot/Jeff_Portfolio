@@ -1,52 +1,67 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Laboratory Activity</title>
-<link href="../css/nav.css?v=3" rel="stylesheet"/>
-<link href="../css/laboratory.css?v=3" rel="stylesheet"/>
+<title>Activities</title>
+<link href="../css/nav.css?v=4" rel="stylesheet"/>
+<link href="../css/laboratory.css?v=4" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet"/>
-<link href="../css/interactive.css?v=3" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"/>
+<link href="../css/interactive.css?v=4" rel="stylesheet"/>
 </head>
 <body class="Laboratory">
 <div id="navbar-container"></div>
-<script src="../js/component.js?v=3"></script>
-<script src="../js/image-modal.js?v=3"></script>
-<!-- LABs -->
+<script src="../js/component.js?v=4"></script>
+<script src="../js/image-modal.js?v=4"></script>
 <main class="laboratory-page">
 <section class="laboratory-header">
 <p class="section-label">MY WORK</p>
-<h1>Laboratory Activity </h1>
-<p class="laboratory-description">
-                A collection of Laboratory activities I've created.
-            </p>
+<h1>Activities</h1>
+<p class="laboratory-description">A collection of my DCIT 26 activities, now organized with preview cards and direct PDF access.</p>
 </section>
 <section class="laboratory-grid work-grid">
-<!-- LAB 1 -->
-<article class="laboratory-card">
+<article class="laboratory-card" data-action-text="Preview activity ↗" data-title="Activity 1 — Emerging Technologies and Their Role in Modern Organization">
 <div class="laboratory-image">
-<img alt="Laboratory 1 preview" onclick="openImage(this)" src=""/>
+<img alt="Activity 1 preview" src="../img/activity1_preview.jpg"/>
 </div>
 <div class="laboratory-content">
-<span class="laboratory-number">LAB 01</span>
-<h3>Emerging Technologies Laboratory 1</h3>
+<span class="laboratory-number">ACTIVITY 01</span>
+<h3>Emerging Technologies and Their Role in Modern Organization</h3>
+<p class="card-description">Module 1 Act 1 — A written activity discussing emerging technologies, their characteristics, Industry 4.0, and their role in modern organizations.</p>
 <div class="quiz-info">
-<span>📚 Laboratory Activity</span>
-<span>n/a</span>
+<span>📄 PDF Activity</span>
+<span>13 pages</span>
+</div>
+<div class="card-links">
+<a class="card-link" href="../docs/activity1.pdf" onclick="event.stopPropagation()" target="_blank">Open PDF</a>
+</div>
+</div>
+</article>
+<article class="laboratory-card" data-action-text="Preview activity ↗" data-title="Activity 2 — Interview Guide">
+<div class="laboratory-image">
+<img alt="Activity 2 preview" src="../img/activity2_preview.jpg"/>
+</div>
+<div class="laboratory-content">
+<span class="laboratory-number">ACTIVITY 02</span>
+<h3>Interview Guide: Technology Adoption Readiness Assessment</h3>
+<p class="card-description">An interview guide focused on assessing Manila Manufacturing Corporation's readiness for adopting emerging technologies such as AI, IoT, AR, cloud computing, big data analytics, and quantum computing.</p>
+<div class="quiz-info">
+<span>📄 PDF Activity</span>
+<span>17 pages</span>
+</div>
+<div class="card-links">
+<a class="card-link" href="../docs/activity2.pdf" onclick="event.stopPropagation()" target="_blank">Open PDF</a>
 </div>
 </div>
 </article>
 </section>
 </main>
-<!-- IMAGE VIEWER -->
 <div class="image-viewer" id="image-viewer" onclick="closeImage()">
 <span class="close-image">×</span>
-<img alt="Quiz Preview" id="viewer-image" src=""/>
+<img alt="Activity Preview" id="viewer-image" src=""/>
 </div>
-<script src="../js/interactive.js?v=3"></script>
+<script src="../js/interactive.js?v=4"></script>
 </body>
 </html>
