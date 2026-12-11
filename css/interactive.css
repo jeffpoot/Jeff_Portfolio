@@ -71,7 +71,7 @@ html {overflow-x:clip;scrollbar-gutter:stable;} body {max-width:100%;overflow-x:
 
 
 /* V4 content cards */
-.card-description{margin:12px 0 0;color:#e7f8f0;line-height:1.65;font-size:13px;}
+.card-description{margin:12px 0 0;color:#032a27;line-height:1.65;font-size:13px;}
 .featured-project .card-description, .featured-project .project-note{color:#e7f8f0;}
 .card-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
 .card-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border:2px solid #83dfc9;background:#fff4b8;color:#063836;font:12px 'Silkscreen',monospace;transition:transform .2s ease, box-shadow .2s ease, background .2s ease;text-decoration:none;box-shadow:0 4px #032a27;}
