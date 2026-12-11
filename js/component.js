@@ -1,20 +1,6 @@
-const navbarPath = window.location.pathname.includes("/pages/")
-    ? "../components/nav.html"
-    : "components/nav.html";
-
-fetch(navbarPath)
-    .then(response => response.text())
-    .then(data => {
-        document.querySelector("#navbar-container").innerHTML = data;
-
-        const currentPage = window.location.pathname.split("/").pop() || "index.html";
-
-        document.querySelectorAll(".navbar a").forEach(link => {
-            const linkPage = link.getAttribute("href").split("/").pop();
-
-            if (linkPage === currentPage) {
-                link.classList.add("active");
-            }
-        });
-    })
-    .catch(error => console.error("Navbar failed to load:", error));
+const inPages = location.pathname.includes('/pages/');
+const root = inPages ? '../' : './';
+const links = [['index.html','Home'],['pages/quizzes.html','Quizzes'],['pages/laboratory.html','Laboratory'],['pages/exam.html','Exams']];
+const current = location.pathname.split('/').pop() || 'index.html';
+const nav = document.querySelector('#navbar-container');
+nav.innerHTML = `<nav class="navbar" aria-label="Main navigation"><ul>${links.map(([path,label])=>`<li><a href="${root+path}"${path.split('/').pop()===current?' class="active" aria-current="page"':''}>${label}</a></li>`).join('')}</ul></nav>`;
