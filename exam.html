@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Final Project</title>
+<link href="../css/nav.css?v=4" rel="stylesheet"/>
+<link href="../css/exam.css?v=5" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"/>
+<link href="../css/interactive.css?v=4" rel="stylesheet"/>
+</head>
+<body class="Exam">
+<div id="navbar-container"></div>
+<script src="../js/component.js?v=4"></script>
+<script src="../js/image-modal.js?v=4"></script>
+<main class="exam-page">
+<section class="exam-header">
+<p class="section-label">PROJECT SHOWCASE</p>
+<h1>Final Project</h1>
+<p class="exam-description">Explore my final project, grading sheets, development team, and source code.</p>
+</section>
+<section class="exam-grid work-grid">
+<article class="exam-card featured-project" data-action-text="View project pages ↗" data-gallery="../img/final_project_page1.png||../img/final_project_page2.png" data-title="Tugon't Agapay — Community Complaint and Disaster Report System">
+<div class="exam-image">
+<img alt="Final project grading sheet preview" src="../img/final_project_page1.png"/>
+</div>
+<div class="exam-content">
+<span class="exam-number">FINAL PROJECT</span>
+<h3>Tugon't Agapay — Community Complaint and Disaster Report System</h3>
+<p class="card-description">A community complaint and disaster report system developed as the final project for DCIT 26. This project page presents the two-page grading sheet and evaluation summary.</p>
+<div class="exam-info"><span>Project</span><span>97 / 100</span></div>
+<div class="project-note">Highlights: Strong scores in RBAC, architecture, database health, and responsive design. Evaluation comments suggest improving the UI/UX flow and refining the report process.</div>
+</div>
+</article>
+
+<article class="exam-card repository-card" data-dialog="repository-dialog" data-action-text="View team &amp; repository ↗">
+    <div class="exam-image repository-art" aria-hidden="true">
+        <div class="repo-terminal">
+            <span class="repo-terminal-top">SOFTCODED / DCIT 26</span>
+            <span class="repo-symbol">&lt;/&gt;</span>
+            <strong>TUGON'T AGAPAY</strong>
+            <span>PROJECT REPOSITORY</span>
+        </div>
+    </div>
+    <div class="exam-content">
+        <span class="exam-number">SOURCE CODE</span>
+        <h3>Project Repository</h3>
+        <p class="card-description">Meet the development team behind Tugon't Agapay and explore the project's source code on GitHub.</p>
+        <div class="exam-info"><span>Development team</span><span>5 members</span></div>
+        <div class="project-note">Project files, implementation and team collaboration.</div>
+    </div>
+</article>
+</section>
+</main>
+<div class="image-viewer" id="image-viewer" onclick="closeImage()">
+<span class="close-image">×</span>
+<img alt="Final Project Preview" id="viewer-image" src=""/>
+</div>
+
+<dialog class="repository-dialog" id="repository-dialog" aria-labelledby="repository-title">
+    <div class="repo-dialog-header">
+        <span>PROJECT / SOURCE CODE</span>
+        <form method="dialog"><button type="submit" aria-label="Close repository preview">×</button></form>
+    </div>
+    <div class="repo-dialog-body">
+        <p class="exam-number">SOFTCODED · FINAL PROJECT</p>
+        <h2 id="repository-title">Tugon't Agapay</h2>
+        <p class="repo-subtitle">Community Complaint and Disaster Report System</p>
+        <h3>Development team</h3>
+        <ul class="repo-team">
+        <li><strong>Reyes, Eyara Jadyn H.</strong><span>Project Manager / Backend Developer</span></li>
+        <li><strong>Suarez, Jeff A.</strong><span>Lead Backend Developer</span></li>
+        <li><strong>Santos, Aaran S.</strong><span>Lead UI/UX</span></li>
+        <li><strong>Sarmiento, Elaine L.</strong><span>UI/UX / QA</span></li>
+        <li><strong>Vicente, Jillian S.</strong><span>UI/UX / Product Manager</span></li>
+        </ul>
+        <a class="repo-github" href="https://github.com/jeffpoot/tugont-agapay" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
+    </div>
+</dialog>
+<script src="../js/interactive.js?v=5"></script>
+</body>
+</html>
