@@ -18,11 +18,18 @@
     const img=card.querySelector('img');
     const hasImg=!!(img && img.getAttribute('src'));
     const hasGallery=!!card.dataset.gallery;
-    const empty=!hasImg && !hasGallery;
+    const dialog = card.dataset.dialog ? document.getElementById(card.dataset.dialog) : null;
+    const empty=!hasImg && !hasGallery && !dialog;
     if(img) img.removeAttribute('onclick');
     const btn=document.createElement('button');btn.className='card-action';btn.type='button';btn.textContent=empty?'Preview not uploaded':(card.dataset.actionText||'View work ↗');btn.disabled=empty;card.append(btn);
     if(empty){card.dataset.empty='';if(img) img.src='../img/no-image-placeholder.jpg';return;}
-    const launch=(event)=>{if(event?.target?.closest('a.card-link')) return; btn.focus({preventScroll:true}); if(hasGallery){openGalleryFromCard(card);} else if(img){openImage(img);} };
+    const launch=(event)=>{if(event?.target?.closest('a.card-link')) return; btn.focus({preventScroll:true}); if(dialog){dialog.showModal();} else if(hasGallery){openGalleryFromCard(card);} else if(img){openImage(img);} };
+    if (dialog) {
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('close', () => btn.focus({preventScroll:true}));
+    }
     card.addEventListener('click',launch);
     btn.addEventListener('click',event=>{event.stopPropagation();launch(event);});
   });

@@ -396,3 +396,89 @@ a.active {
         font-size: 10px;
     }
 }
+
+/* Final project and repository */
+.Exam .exam-card.featured-project .card-description,
+.Exam .exam-card.repository-card .card-description {
+    color: #153e3b;
+    font-weight: 400;
+}
+
+.repository-art {
+    display: grid;
+    place-items: center;
+    background: repeating-linear-gradient(0deg, #174b55 0 2px, #194f59 2px 4px);
+}
+.repo-terminal {
+    box-sizing: border-box;
+    width: 84%;
+    padding: 20px 10px;
+    display: grid;
+    gap: 14px;
+    text-align: center;
+    color: #fff4b8;
+    background: #082f36;
+    border: 3px solid #83dfc9;
+    box-shadow: 7px 7px #032a27;
+    font: 12px 'DM Mono', monospace;
+}
+.repo-terminal-top { color: #a8e4af; font-size: 11px; }
+.repo-symbol { font: clamp(36px, 6vw, 68px) 'Silkscreen', monospace; }
+.repo-terminal strong { font: 16px 'Silkscreen', monospace; }
+
+/* Repository preview */
+.repository-dialog {
+    box-sizing: border-box;
+    width: min(620px, 90vw);
+    max-height: 88dvh;
+    padding: 0;
+    overflow: auto;
+    color: #032a27;
+    background: #cef9f2;
+    border: 3px solid #032a27;
+    box-shadow: 9px 9px #032a27, 0 0 0 2px #a8e4af;
+    font: 14px 'DM Mono', monospace;
+}
+.repository-dialog::backdrop { background: #031e29c9; }
+.repository-dialog[open] { animation: repo-open .25s ease-out; }
+.repo-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    color: #fff4b8;
+    background: #063f3d;
+    font: 12px 'Silkscreen', monospace;
+}
+.repo-dialog-header button {
+    border: 1px solid #83dfc9;
+    background: #032a27;
+    color: #fff4b8;
+    font-size: 24px;
+    cursor: pointer;
+    width: 34px;
+    height: 34px;
+}
+.repo-dialog-body { padding: clamp(16px, 4vw, 28px); }
+.repo-dialog-body h2 { font: clamp(22px, 4vw, 32px) 'Silkscreen', monospace; margin: 0; }
+.repo-subtitle { line-height: 1.6; color: #31534d; }
+.repo-dialog-body h3 { margin: 24px 0 10px; font: 14px 'Silkscreen', monospace; }
+.repo-team { list-style: none; padding: 0; margin: 0 0 24px; }
+.repo-team li { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px dashed #47887c; }
+.repo-team li span { font-size: 12px; color: #31534d; }
+.repo-github {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    background: #063f3d;
+    color: #fff4b8;
+    border: 2px solid #032a27;
+    box-shadow: 4px 4px #47887c;
+    font-weight: 700;
+}
+.repo-github:hover, .repo-github:focus-visible { background: #ffe078; color: #032a27; }
+@keyframes repo-open { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .repository-dialog[open] { animation: none; } }
+
+body:has(.repository-dialog[open]) { overflow: hidden; }

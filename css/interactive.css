@@ -71,8 +71,8 @@ html {overflow-x:clip;scrollbar-gutter:stable;} body {max-width:100%;overflow-x:
 
 
 /* V4 content cards */
-.card-description{margin:12px 0 0;color:#032a27;line-height:1.65;font-size:13px;}
-.featured-project .card-description, .featured-project .project-note{color:#e7f8f0;}
+.card-description{margin:12px 0 0;color:#e7f8f0;line-height:1.65;font-size:13px;}
+.featured-project .project-note{color:#e7f8f0;}
 .card-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
 .card-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border:2px solid #83dfc9;background:#fff4b8;color:#063836;font:12px 'Silkscreen',monospace;transition:transform .2s ease, box-shadow .2s ease, background .2s ease;text-decoration:none;box-shadow:0 4px #032a27;}
 .card-link:hover{transform:translateY(-4px);background:#7ef3d7;color:#042f34;box-shadow:0 6px #032a27;}
@@ -80,3 +80,8 @@ html {overflow-x:clip;scrollbar-gutter:stable;} body {max-width:100%;overflow-x:
 .featured-project .exam-image img{object-position:center top;}
 .featured-project{position:relative;}
 .featured-project::after{content:'2-page preview';position:absolute;top:16px;left:16px;padding:8px 10px;background:#fff4b8;color:#053339;border:2px solid #053339;font:11px 'Silkscreen',monospace;z-index:3;box-shadow:0 4px #032a27;}
+
+/* Final project: two cards with readable descriptions. */
+.Exam .exam-grid.work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.Exam .exam-card .card-description { color: #153e3b; }
+@media (max-width: 620px) { .Exam .exam-grid.work-grid { grid-template-columns: minmax(0, 1fr) !important; } }
